@@ -289,6 +289,11 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 @keyframes rowin{from{background:#d1fae5}}
 .xl .st{display:flex;justify-content:space-between;padding:.6cqw 1.4cqw;background:#1f7a4a;color:#fff;font-weight:700}
 .xl .tabs{display:flex;gap:.6cqw;padding:0 1.4cqw;background:#eef2f6;font-size:2cqw}.xl .tabs span{padding:.4cqw 1.4cqw;background:#fff;border-radius:.6cqw .6cqw 0 0;color:#1f7a4a;font-weight:700}
+.certbtn{margin-top:12px;width:100%;min-height:50px;border:2px solid #f0c46a;border-radius:16px;background:#fff8e6;color:#8a5a00;font-weight:900;font-size:16px}
+#certm{z-index:30}#certm .sheet{text-align:center}
+#certm img{display:block;width:auto;max-width:100%;max-height:min(58vh,560px);margin:12px auto;border-radius:10px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+#certSt{font-family:Jua;font-size:22px;color:var(--navy);margin:4px 0}
+#certm .tip{font-size:13.5px;color:var(--mute);margin:0 0 12px}
 @keyframes slidein{from{transform:translateX(60px) rotate(3deg);opacity:0}}
 @keyframes slideout{to{transform:translateX(-90px) rotate(-6deg);opacity:0}}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
@@ -305,7 +310,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
   <div class="ico"><img src="duo.png" alt=""></div>
   <div class="brand"><h1>방학 사수 대작전</h1><p>에크니·테크니와 함께 학기 말 업무를 마감하고 방학까지!</p></div>
   <div class="keys">
-    <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span class="kh">서류 고르기 ·</span><kbd>Space</kbd><span class="kh">도장 ·</span><kbd>M</kbd><span class="kh">소리</span>
+    <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span class="kh">서류 고르기 ·</span><kbd>Space</kbd><span class="kh">광클·도장 ·</span><kbd>M</kbd><span class="kh">소리</span>
     <button class="snd" id="snd" type="button"></button>
   </div>
 </header>
@@ -330,7 +335,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
             <button type="button" class="pick" data-ch="에크니" aria-pressed="false"><img src="ekni.png" alt=""><div><b>에크니</b><span class="ab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5C5.5 3.5 8 3.7 10 5c2-1.3 4.5-1.5 7-.5V16c-2.5-1-5-.8-7 .5-2-1.3-4.5-1.5-7-.5z" fill="#2f6fd0"/><path d="M10 5v11.5" stroke="#fff" stroke-width="1.2"/></svg>척척박사</span></div></button>
             <button type="button" class="pick" data-ch="테크니" aria-pressed="false"><img src="techni.png" alt=""><div><b>테크니</b><span class="ab"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="8.5" rx="3" fill="#7a5af0"/><rect x="4" y="8" width="12" height="4.5" rx="2" fill="#7fe3f0"/></svg>VR 스캔</span></div></button>
           </div>
-          <div class="desc" id="desc">함께할 캐릭터를 골라 주세요. 고른 캐릭터가 출결 서류에 직접 도장을 찍어 줘요.</div>
+          <div class="desc" id="desc">함께할 캐릭터를 골라 주세요. 에크니와 테크니는 단계마다 서로 다른 능력이 있어요.</div>
           <button class="go" type="submit">출발!</button>
           <div class="err" id="startErr" role="alert"></div>
         </form>
@@ -384,6 +389,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
     <p class="rsub" id="rsub">참여 0명 · 1단계 통과 0명</p>
     <ol class="list" id="list"></ol>
     <div class="best"><span id="bestL">내 최고 기록</span><b id="bestV">-</b></div>
+    <button class="certbtn" id="bestCert" type="button">내 상장 받기</button>
     <p class="rnote" id="rnote">이 기기에서 플레이한 기록이 보여요.</p>
     <button class="more" id="toDash" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#eef3fa"/><rect x="9" y="24" width="8" height="16" rx="2" fill="#e8577a"/><rect x="20" y="12" width="8" height="28" rx="2" fill="#5aaee0"/><rect x="31" y="18" width="8" height="22" rx="2" fill="#7bc47f"/></svg>아래에서 전체 대시보드 보기</button>
     <button class="clear" id="clear" type="button">이 기기의 기록 지우기</button>
@@ -469,6 +475,15 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
     <div class="bubble" id="trbT"></div>
     <p style="color:var(--mute);margin:0 0 14px" id="trbS"></p>
     <button class="go" id="trbGo">해결했어요!</button>
+  </div>
+</div>
+
+<div class="modal" id="certm" role="dialog" aria-modal="true" aria-labelledby="certSt">
+  <div class="sheet">
+    <p id="certSt">상장을 만드는 중이에요…</p>
+    <img id="certImg" alt="방학 사수 대작전 상장" hidden>
+    <p class="tip">휴대폰에서는 상장 그림을 꾹 눌러 사진첩에 저장할 수도 있어요.</p>
+    <div class="row"><button class="go" id="certDl" type="button">이미지 저장</button><button class="go ghost" id="certX" type="button">닫기</button></div>
   </div>
 </div>
 
@@ -647,7 +662,7 @@ function finish(ok){
   const mk=(t,f,g)=>{const b=document.createElement('button');b.className='go'+(g?' ghost':'');b.textContent=t;b.onclick=f;box.append(b)};
   if(ok){mk('3단계로 이동',toStage2);const my=RES+1; /* 아래에서 결과 창을 열 때 RES가 1 늘어남 */setTimeout(()=>{if(RES===my&&$('#res').classList.contains('on'))toStage2()},4500)}
   else{mk('다시 도전',()=>{$('#res').classList.remove('on');newGame()});mk('처음 화면',()=>{$('#res').classList.remove('on');view('v-start')},1)}
-  RES++;$('#res').classList.add('on');
+  if(![...box.children].some(b=>b.textContent==='상장 받기'))mk('상장 받기',openCert,1);RES++;$('#res').classList.add('on');
 }
 /* ===== 1단계: 광클 업무 ===== */
 const IMG_HERO=()=>'hero.png';
@@ -793,7 +808,7 @@ function finishC(ok){
   const toS2=()=>{$('#res').classList.remove('on');newGame()};
   if(ok){mk('2단계로 이동',toS2);const my=RES+1; /* 아래에서 결과 창을 열 때 RES가 1 늘어남 */setTimeout(()=>{if(RES===my&&$('#res').classList.contains('on'))toS2()},4500)}
   else{mk('다시 도전',()=>{$('#res').classList.remove('on');newClicker()});mk('처음 화면',()=>{$('#res').classList.remove('on');view('v-start')},1)}
-  RES++;$('#res').classList.add('on');
+  if(![...box.children].some(b=>b.textContent==='상장 받기'))mk('상장 받기',openCert,1);RES++;$('#res').classList.add('on');
 }
 $('#v-c1').addEventListener('pointerdown',e=>{if(e.button>0)return;const m0=mode;setMode('touch');if(m0!==mode)hint0();cClick();if(e.pointerType!=='mouse')e.preventDefault()});
 document.addEventListener('keydown',e=>{
@@ -907,9 +922,9 @@ function finish2(ok){
   $('#cert').innerHTML=certHTML({p:dc,done:ok,t:t2,e:T.err},L2,'완료한 글자');
   const box=$('#resBtns');box.innerHTML='';
   const mk=(t,f,g)=>{const b=document.createElement('button');b.className='go'+(g?' ghost':'');b.textContent=t;b.onclick=f;box.append(b)};
-  if(ok)mk('처음부터 다시 하기',()=>{$('#res').classList.remove('on');view('v-start')});
+  if(ok){mk('상장 받기',openCert);mk('처음부터 다시 하기',()=>{$('#res').classList.remove('on');view('v-start')},1)}
   else{mk('3단계 다시 도전',()=>{$('#res').classList.remove('on');newStage2()});mk('처음 화면',()=>{$('#res').classList.remove('on');view('v-start')},1)}
-  RES++;$('#res').classList.add('on');
+  if(![...box.children].some(b=>b.textContent==='상장 받기'))mk('상장 받기',openCert,1);RES++;$('#res').classList.add('on');
 }
 
 /* 랭킹 */
@@ -927,7 +942,8 @@ const API='/api/scores';
 function pid(){let p=ls.get('bangak_pid',null);if(typeof p!=='string'||p.length<8){p=Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls.set('bangak_pid',p)}return p}
 function hashName(n){let h=7;for(const ch of n)h=(h*31+ch.codePointAt(0))>>>0;return h.toString(36)}
 const myId=n=>pid()+'-'+hashName(n);
-async function pull(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j))throw 0;server={rows:j};renderRank();return true}catch(e){return false}} // {ref, rows, mineDoc}
+let lastPull=0;
+async function pull(){lastPull=Date.now();try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j))throw 0;server={rows:j};renderRank();return true}catch(e){return false}} // {ref, rows, mineDoc}
 function localRows(){const o=ls.get('bangak_recs',{});return Object.values(o).map(r=>Object.assign({},r,{mine:r.n===S.name}))}
 function saveRecord(r){
   if(server){const body=Object.assign({id:myId(r.n)},r);fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(()=>pull()).catch(()=>{})}
@@ -939,10 +955,7 @@ function saveRecord(r){
 function scoreHTML(r){return r.s===3?`<small>방학!</small>${fmt(r.t)}`:r.s===2?`<small>3단계</small>${r.p}/${L2}자`:r.s===1?`<small>2단계</small>${r.p}/${N}건`:`<small>1단계</small>${r.p}/300회`}
 function scoreText(r){return r.s===3?fmt(r.t):r.s===2?`3단계 ${r.p}/${L2}자`:r.s===1?`2단계 ${r.p}/${N}건`:`1단계 ${r.p}/300회`}
 function renderRank(){
-  const meN=S.name||prof.name||'',meId=meN?myId(meN):'-';
-  let rows=(server?server.rows.slice():shared&&shared.rows?shared.rows.slice():localRows()).map(clean).filter(Boolean);
-  if(server)rows.forEach(r=>{r.mine=r.id===meId});
-  rows.sort((a,b)=>better(a,b)?-1:better(b,a)?1:0);
+  const rows=rankedRows();
   $('#rsub').textContent=`참여 ${rows.length}명 · 방학 돌입 ${rows.filter(r=>r.s>=3).length}명`;
   const ol=$('#list');ol.innerHTML='';
   if(!rows.length){const li=document.createElement('li');li.className='empty';li.style.display='block';li.textContent='아직 기록이 없어요. 첫 번째로 방학을 지켜 보세요!';ol.append(li)}
@@ -983,7 +996,14 @@ function renderDash(rows){
 $('#srch').addEventListener('input',renderRank);
 $('#rf').addEventListener('click',()=>{server?pull():renderRank();tone(880,.06,'sine',.06)});
 $('#toDash').addEventListener('click',()=>$('#dash').scrollIntoView({behavior:'smooth'}));
-setInterval(()=>{if(document.hidden)return;server?pull():renderRank()},30000);
+/* 크레딧 절약: 게임 중이거나 랭킹이 화면에 안 보이면 자동 새로고침을 쉬어요 */
+const busy=()=>G.phase==='play'||G.phase==='end'||['choose','stamp','busy'].includes(S.phase)||['play','trouble'].includes(T.phase);
+const seen=new Map();let rankSeen=true;
+try{const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));rankSeen=[...seen.values()].some(Boolean);
+  if(rankSeen&&server&&!document.hidden&&!busy()&&Date.now()-lastPull>30000)pull()});
+  io.observe($('.rank'));io.observe($('#dash'))}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&server&&rankSeen&&!busy()&&Date.now()-lastPull>30000)pull()});
+setInterval(()=>{if(document.hidden)return;if(!server)return renderRank();if(rankSeen&&!busy())pull()},30000);
 function adminUI(){
   const box=$('#admin');const sync=()=>{box.hidden=location.hash!=='#admin'};sync();addEventListener('hashchange',sync);
   let sure=false;
@@ -997,6 +1017,102 @@ function adminUI(){
     }catch(e){m.textContent='서버에 연결하지 못했어요.'}
   });
 }
+/* ===== 상장 만들기 ===== */
+function rankedRows(){
+  const meN=S.name||prof.name||'',meId=meN?myId(meN):'-';
+  const rows=(server?server.rows.slice():shared&&shared.rows?shared.rows.slice():localRows()).map(clean).filter(Boolean);
+  if(server)rows.forEach(r=>{r.mine=r.id===meId});
+  rows.sort((a,b)=>better(a,b)?-1:better(b,a)?1:0);
+  return rows;
+}
+const AWARD=r=>r===1?'대상':r===2?'최우수상':r===3?'우수상':r<=10?'장려상':'참가상';
+const MEDAL={1:['#f6d36b','#c9971c'],2:['#e4e9f0','#9aa6b4'],3:['#efc59a','#b07a45']};
+function loadImg(src){return new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
+function wrapText(ctx,text,maxW){
+  const out=[];let line='';
+  for(const word of text.split(' ')){
+    const t=line?line+' '+word:word;
+    if(ctx.measureText(t).width<=maxW){line=t;continue}
+    if(line)out.push(line);
+    line='';let piece='';
+    for(const ch of word){if(ctx.measureText(piece+ch).width>maxW){out.push(piece);piece=ch}else piece+=ch}
+    line=piece;
+  }
+  if(line)out.push(line);return out;
+}
+async function drawCert(me,rank,total){
+  try{await Promise.all(['700 60px "Gowun Batang"','60px Jua','500 40px "Noto Sans KR"','700 40px "Noto Sans KR"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1200,H=1700,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const NAVY='#22407a',GOLD='#c9971c',RED='#d7263d',SERIF='"Gowun Batang",serif',ROUND='Jua,"Noto Sans KR",sans-serif',SANS='"Noto Sans KR",sans-serif';
+  // 바탕과 테두리
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#fbf3e0');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle=NAVY;x.lineWidth=22;x.strokeRect(46,46,W-92,H-92);
+  x.strokeStyle=GOLD;x.lineWidth=5;x.strokeRect(78,78,W-156,H-156);
+  x.lineWidth=2;x.strokeRect(92,92,W-184,H-184);
+  for(const [cx,cy] of [[92,92],[W-92,92],[92,H-92],[W-92,H-92]]){x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.fillStyle=GOLD;x.fillRect(-16,-16,32,32);x.fillStyle='#fffdf5';x.fillRect(-7,-7,14,14);x.restore()}
+  x.textAlign='center';x.textBaseline='alphabetic';
+  // 메달 또는 캐릭터
+  const award=AWARD(rank);
+  if(rank<=3){
+    const [c1,c2]=MEDAL[rank];
+    x.fillStyle=RED;x.beginPath();x.moveTo(530,250);x.lineTo(480,400);x.lineTo(530,375);x.lineTo(565,410);x.lineTo(590,270);x.fill();
+    x.fillStyle='#2f6fd0';x.beginPath();x.moveTo(670,250);x.lineTo(720,400);x.lineTo(670,375);x.lineTo(635,410);x.lineTo(610,270);x.fill();
+    const mg=x.createRadialGradient(570,200,10,600,230,110);mg.addColorStop(0,'#fff');mg.addColorStop(.35,c1);mg.addColorStop(1,c2);
+    x.fillStyle=mg;x.beginPath();x.arc(600,235,105,0,Math.PI*2);x.fill();
+    x.strokeStyle=c2;x.lineWidth=8;x.beginPath();x.arc(600,235,86,0,Math.PI*2);x.stroke();
+    x.fillStyle=NAVY;x.font=`110px ${ROUND}`;x.fillText(String(rank),600,272);
+  }else{
+    const hero=await loadImg(IMG_HERO());if(hero){const h=250,w=hero.width*h/hero.height;x.drawImage(hero,600-w/2,130,w,h)}
+  }
+  // 제목
+  x.fillStyle=NAVY;x.font=`700 132px ${SERIF}`;x.fillText('상     장',600,560);
+  x.fillStyle=RED;x.font=`68px ${ROUND}`;x.fillText(rank<=10?`제 ${rank} 등 · ${award}`:`${award} · ${rank}등`,600,670);
+  // 이름
+  x.fillStyle='#1c2e44';x.font=`700 62px ${SERIF}`;x.fillText(`${me.n} 선생님`,600,790);
+  x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(300,820);x.lineTo(900,820);x.stroke();
+  // 본문
+  const head='위 선생님은 에듀테크 교사 연구회 「방학 사수 대작전」에서';
+  const body=me.s>=3
+    ?(rank<=10?`${head} 광클 업무, 출결 마감, 에듀테크 수업을 모두 훌륭히 해내어 참가자 ${total}명 중 ${rank}등의 빛나는 성적을 거두었기에 이 상장을 수여합니다.`
+              :`${head} 광클 업무, 출결 마감, 에듀테크 수업을 끝까지 해내어 방학을 지켜 냈기에 이 상장을 수여합니다.`)
+    :`${head} 쏟아지는 업무 속에서도 끝까지 방학을 지키려 최선을 다하였기에 이 상장을 수여합니다.`;
+  x.font=`700 42px ${SERIF}`;x.fillStyle='#2b3a52';
+  const lines=wrapText(x,body,900);lines.forEach((l,i)=>x.fillText(l,600,915+i*70));
+  const boxY=Math.max(1190,915+(lines.length-1)*70+44);
+  // 기록 상자
+  x.fillStyle='#eef3fa';x.beginPath();x.roundRect(170,boxY,860,110,24);x.fill();
+  x.fillStyle=NAVY;x.font=`700 38px ${SANS}`;
+  const rec=me.s>=3?`1~3단계 모두 통과 · ${fmt(me.t)}`:me.s===2?`3단계 ${me.p}/${L2}글자까지`:me.s===1?`2단계 서류 ${me.p}/${N}건까지`:`1단계 업무 ${me.p}/${C_TOTAL}회까지`;
+  x.fillText(`기록 · ${rec}`,600,boxY+70);
+  // 날짜, 단체, 도장
+  const d=new Date();x.fillStyle='#2b3a52';x.font=`700 44px ${SERIF}`;x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,600,Math.max(1430,boxY+170));
+  x.fillStyle=NAVY;x.font=`700 60px ${SERIF}`;x.fillText('에듀테크 교사 연구회',580,1530);
+  x.save();x.translate(950,1505);x.rotate(-0.22);x.globalAlpha=.88;x.strokeStyle=RED;x.lineWidth=7;x.beginPath();x.arc(0,0,66,0,Math.PI*2);x.stroke();
+  x.fillStyle=RED;x.font=`700 34px ${SERIF}`;x.fillText(me.c,0,-4);x.fillText('(인)',0,36);x.restore();
+  const ci=await loadImg(img(me.c));if(ci){const h=230,w=ci.width*h/ci.height;x.drawImage(ci,120,1340,w,h)}
+  return cv;
+}
+let certURL=null;
+async function openCert(){
+  RES++; // 결과 창 자동 이동 멈춤
+  const m=$('#certm'),st=$('#certSt'),im=$('#certImg');
+  m.classList.add('on');im.hidden=true;$('#certDl').disabled=true;st.textContent='상장을 만드는 중이에요…';
+  if(server)await pull();
+  const rows=rankedRows(),meN=S.name||prof.name||'';
+  const i=rows.findIndex(r=>r.mine||(!server&&r.n===meN));
+  if(i<0){st.textContent='아직 기록이 없어요. 게임을 한 판 하면 상장을 받을 수 있어요!';return}
+  const cv=await drawCert(rows[i],i+1,rows.length);
+  if(certURL)URL.revokeObjectURL(certURL);
+  cv.toBlob(b=>{certURL=URL.createObjectURL(b);im.src=certURL;im.hidden=false;$('#certDl').disabled=false;
+    st.textContent=i<3?`축하해요! 전체 ${rows.length}명 중 ${i+1}등이에요!`:i<10?`대단해요! 전체 ${rows.length}명 중 ${i+1}등이에요!`:`끝까지 함께해 주셔서 고마워요! 전체 ${rows.length}명 중 ${i+1}등이에요.`},'image/png');
+}
+$('#certDl').addEventListener('click',()=>{
+  if(!certURL)return;const a=document.createElement('a');a.href=certURL;
+  a.download=`방학사수대작전_상장_${(S.name||prof.name||'선생님').replace(/[\\/:*?"<>|]/g,'')}.png`;document.body.append(a);a.click();a.remove();
+});
+$('#certX').addEventListener('click',()=>$('#certm').classList.remove('on'));
+$('#bestCert').addEventListener('click',openCert);
+
 let armed=false;
 $('#clear').addEventListener('click',()=>{
   const b=$('#clear');
